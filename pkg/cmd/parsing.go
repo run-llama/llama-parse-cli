@@ -210,6 +210,11 @@ var parsingCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Markdown formatting options including table styles and link annotations",
 			InnerField: "markdown",
 		},
+		&requestflag.InnerFlag[*int64]{
+			Name:       "output-options.max-rows-per-table",
+			Usage:      "Most rows in one table of a sheet, its repeated header row included. A longer sheet comes back split across consecutive pages, each starting with the sheet's first row as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)",
+			InnerField: "max_rows_per_table",
+		},
 		&requestflag.InnerFlag[*bool]{
 			Name:       "output-options.save-output-pdf",
 			Usage:      "Save a PDF copy of the parsed document, retrievable via `expand=output_pdf_content_metadata`. Not produced for spreadsheet, plain-text, or audio inputs",
