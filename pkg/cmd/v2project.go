@@ -20,6 +20,10 @@ var v2ProjectsList = cli.Command{
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[*string]{
+			Name:      "external-id",
+			QueryPath: "external_id",
+		},
+		&requestflag.Flag[*string]{
 			Name:      "name",
 			QueryPath: "name",
 		},

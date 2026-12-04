@@ -27,7 +27,7 @@ var parsingCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "version",
-			Usage:    "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-12`\n- `cost_effective`: `2026-11-09`\n- `agentic`: `2026-11-09`\n- `agentic_plus`: `2026-11-19`\n\nFull list: `GET /api/v2/parse/versions`.",
+			Usage:    "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`.",
 			Required: true,
 			BodyPath: "version",
 		},
@@ -209,6 +209,11 @@ var parsingCreate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "output-options.markdown",
 			Usage:      "Markdown formatting options including table styles and link annotations",
 			InnerField: "markdown",
+		},
+		&requestflag.InnerFlag[*int64]{
+			Name:       "output-options.max-rows-per-table",
+			Usage:      "Most rows in one table of a sheet, its repeated header row included. A longer sheet comes back split across consecutive pages, each starting with the sheet's first row as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)",
+			InnerField: "max_rows_per_table",
 		},
 		&requestflag.InnerFlag[*bool]{
 			Name:       "output-options.save-output-pdf",

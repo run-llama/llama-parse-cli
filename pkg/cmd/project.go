@@ -16,7 +16,7 @@ import (
 
 var projectsList = cli.Command{
 	Name:    "list",
-	Usage:   "List projects or get one by name",
+	Usage:   "List projects or get one by name. Deprecated: use `GET /api/v2/projects`.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[*string]{
