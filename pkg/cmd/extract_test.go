@@ -226,6 +226,23 @@ func TestExtractGet(t *testing.T) {
 	})
 }
 
+func TestExtractGetCompletion(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"extract", "get-completion",
+			"--job-id", "job_id",
+			"--condition", "running",
+			"--expand", "string",
+			"--organization-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+			"--project-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+			"--timeout-seconds", "0",
+		)
+	})
+}
+
 func TestExtractValidateSchema(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {

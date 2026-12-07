@@ -16,6 +16,7 @@ func TestV2ProjectsList(t *testing.T) {
 			"--api-key", "string",
 			"v2-projects", "list",
 			"--max-items", "10",
+			"--external-id", "external_id",
 			"--name", "name",
 			"--organization-id", "organization_id",
 			"--page-size", "1",

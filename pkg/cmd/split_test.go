@@ -158,3 +158,19 @@ func TestSplitGet(t *testing.T) {
 		)
 	})
 }
+
+func TestSplitGetCompletion(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"split", "get-completion",
+			"--split-job-id", "split_job_id",
+			"--condition", "processing",
+			"--organization-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+			"--project-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+			"--timeout-seconds", "0",
+		)
+	})
+}

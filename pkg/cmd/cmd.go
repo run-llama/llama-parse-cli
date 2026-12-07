@@ -107,6 +107,7 @@ func init() {
 					&splitDelete,
 					&splitCancel,
 					&splitGet,
+					&splitGetCompletion,
 				},
 			},
 			{
@@ -119,6 +120,7 @@ func init() {
 					&parsingDelete,
 					&parsingCancel,
 					&parsingGet,
+					&parsingGetCompletion,
 					&parsingListVersions,
 				},
 			},
@@ -133,6 +135,7 @@ func init() {
 					&extractCancel,
 					&extractGenerateSchema,
 					&extractGet,
+					&extractGetCompletion,
 					&extractValidateSchema,
 				},
 			},
@@ -171,6 +174,7 @@ func init() {
 					&classifyDelete,
 					&classifyCancel,
 					&classifyGet,
+					&classifyGetCompletion,
 				},
 			},
 			{
