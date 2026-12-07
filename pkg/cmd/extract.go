@@ -372,6 +372,45 @@ var extractGet = cli.Command{
 	HideHelpCommand: true,
 }
 
+var extractGetCompletion = cli.Command{
+	Name:    "get-completion",
+	Usage:   "Get an extraction job once it reaches a status (long-polling).",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "job-id",
+			Required:  true,
+			PathParam: "job_id",
+		},
+		&requestflag.Flag[string]{
+			Name:      "condition",
+			Usage:     "How far along the job must be for the request to answer.",
+			Default:   "terminal",
+			QueryPath: "condition",
+		},
+		&requestflag.Flag[[]string]{
+			Name:      "expand",
+			Usage:     "Additional fields to include: configuration, extract_metadata, usage",
+			QueryPath: "expand",
+		},
+		&requestflag.Flag[*string]{
+			Name:      "organization-id",
+			QueryPath: "organization_id",
+		},
+		&requestflag.Flag[*string]{
+			Name:      "project-id",
+			QueryPath: "project_id",
+		},
+		&requestflag.Flag[*float64]{
+			Name:      "timeout-seconds",
+			Usage:     "Longest time to hold the request, in seconds. The server may answer sooner.",
+			QueryPath: "timeout_seconds",
+		},
+	},
+	Action:          handleExtractGetCompletion,
+	HideHelpCommand: true,
+}
+
 var extractValidateSchema = cli.Command{
 	Name:    "validate-schema",
 	Usage:   "Validate a JSON schema for extraction.",
@@ -668,6 +707,55 @@ func handleExtractGet(ctx context.Context, cmd *cli.Command) error {
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "extract get",
+		Transform:      transform,
+	})
+}
+
+func handleExtractGetCompletion(ctx context.Context, cmd *cli.Command) error {
+	client := llamacloud.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("job-id") && len(unusedArgs) > 0 {
+		cmd.Set("job-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatRepeat,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := llamacloud.ExtractGetCompletionParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.Extract.GetCompletion(
+		ctx,
+		cmd.Value("job-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "extract get-completion",
 		Transform:      transform,
 	})
 }

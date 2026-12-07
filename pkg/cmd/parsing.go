@@ -467,6 +467,50 @@ var parsingGet = cli.Command{
 	HideHelpCommand: true,
 }
 
+var parsingGetCompletion = cli.Command{
+	Name:    "get-completion",
+	Usage:   "Retrieve a parse job once it reaches a status (long-polling).",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "job-id",
+			Required:  true,
+			PathParam: "job_id",
+		},
+		&requestflag.Flag[string]{
+			Name:      "condition",
+			Usage:     "How far along the job must be for the request to answer.",
+			Default:   "terminal",
+			QueryPath: "condition",
+		},
+		&requestflag.Flag[[]string]{
+			Name:      "expand",
+			Usage:     "Fields to include: text, markdown, items, metadata, forms, job_metadata, usage, text_content_metadata, markdown_content_metadata, items_content_metadata, metadata_content_metadata, forms_content_metadata, raw_words_content_metadata, xlsx_content_metadata, output_pdf_content_metadata, images_content_metadata. Metadata fields include presigned URLs.",
+			QueryPath: "expand",
+		},
+		&requestflag.Flag[*string]{
+			Name:      "image-filenames",
+			Usage:     "Filter to specific image filenames (optional). Example: image_0.png,image_1.jpg",
+			QueryPath: "image_filenames",
+		},
+		&requestflag.Flag[*string]{
+			Name:      "organization-id",
+			QueryPath: "organization_id",
+		},
+		&requestflag.Flag[*string]{
+			Name:      "project-id",
+			QueryPath: "project_id",
+		},
+		&requestflag.Flag[*float64]{
+			Name:      "timeout-seconds",
+			Usage:     "Longest time to hold the request, in seconds. The server may answer sooner.",
+			QueryPath: "timeout_seconds",
+		},
+	},
+	Action:          handleParsingGetCompletion,
+	HideHelpCommand: true,
+}
+
 var parsingListVersions = cli.Command{
 	Name:            "list-versions",
 	Usage:           "List the parse versions accepted by each tier and what `latest` resolves to.",
@@ -715,6 +759,55 @@ func handleParsingGet(ctx context.Context, cmd *cli.Command) error {
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "parsing get",
+		Transform:      transform,
+	})
+}
+
+func handleParsingGetCompletion(ctx context.Context, cmd *cli.Command) error {
+	client := llamacloud.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("job-id") && len(unusedArgs) > 0 {
+		cmd.Set("job-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatRepeat,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := llamacloud.ParsingGetCompletionParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.Parsing.GetCompletion(
+		ctx,
+		cmd.Value("job-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "parsing get-completion",
 		Transform:      transform,
 	})
 }
