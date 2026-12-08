@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.12.0](https://github.com/run-llama/llama-parse-cli/compare/v1.11.0...v1.12.0) (2026-12-07)
+
+
+### Features
+
+* **parse:** Cost Effective 2026-11-24 reads a page ocria-1 failed with ocria-agentic ([#35066](https://github.com/run-llama/llama-parse-cli/issues/35066)) ([eb850d6](https://github.com/run-llama/llama-parse-cli/commit/eb850d6f0542a8392a2fe0bd309ec0cd64c98109))
+* **projects:** deprecate GET /api/v1/projects and cap unpaged responses at 5,000 (PROD-11819) ([#36298](https://github.com/run-llama/llama-parse-cli/issues/36298)) ([725dab2](https://github.com/run-llama/llama-parse-cli/commit/725dab2ee211bb2e923a7c0ae7f845651df50999))
+* **projects:** support external_id on Projects v2 API ([#36923](https://github.com/run-llama/llama-parse-cli/issues/36923)) ([3cd73fc](https://github.com/run-llama/llama-parse-cli/commit/3cd73fc14a899fce68eeed38931504736a0008ea))
+
 ## [1.11.0](https://github.com/run-llama/llama-parse-cli/compare/v1.10.0...v1.11.0) (2026-11-20)
 
 
