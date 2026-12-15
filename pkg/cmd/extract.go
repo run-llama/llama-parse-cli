@@ -94,6 +94,11 @@ var extractCreate = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "extraction_target",
 		},
 		&requestflag.InnerFlag[*int64]{
+			Name:       "configuration.max-credits-per-page",
+			Usage:      "The most Extract credits a Max effort job may bill per page, page price included. Requires effort 'max' on agentic_plus.",
+			InnerField: "max_credits_per_page",
+		},
+		&requestflag.InnerFlag[*int64]{
 			Name:       "configuration.max-pages",
 			Usage:      "Maximum number of pages to process. Omit for no limit.",
 			InnerField: "max_pages",
