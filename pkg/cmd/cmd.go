@@ -221,6 +221,33 @@ func init() {
 				},
 			},
 			{
+				Name:     "organizations:users",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&organizationsUsersSetAccess,
+				},
+			},
+			{
+				Name:     "organizations:grants",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&organizationsGrantsCreate,
+					&organizationsGrantsUpdate,
+					&organizationsGrantsList,
+					&organizationsGrantsDelete,
+				},
+			},
+			{
+				Name:     "roles",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&rolesList,
+				},
+			},
+			{
 				Name:     "data-sinks",
 				Category: "API RESOURCE",
 				Suggest:  true,

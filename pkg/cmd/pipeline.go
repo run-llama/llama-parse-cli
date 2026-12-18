@@ -762,7 +762,7 @@ var pipelinesUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[*string]{
 			Name:     "status",
-			Usage:    "Status of the pipeline deployment.",
+			Usage:    "Ignored; the server sets the pipeline's status.",
 			BodyPath: "status",
 		},
 		&requestflag.Flag[map[string]any]{

@@ -153,7 +153,7 @@ var betaAgentDataAggregate = cli.Command{
 		},
 		&requestflag.Flag[*string]{
 			Name:     "order-by",
-			Usage:    "A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name desc' to specify descending order.",
+			Usage:    "Comma-separated group_by fields to sort groups by; append ' desc' for descending.",
 			BodyPath: "order_by",
 		},
 		&requestflag.Flag[*int64]{
