@@ -25,7 +25,7 @@ func TestParsingCreate(t *testing.T) {
 			"--configuration-id", "configuration_id",
 			"--crop-box", "{bottom: 0, left: 0, right: 0, top: 0}",
 			"--disable-cache=true",
-			"--fast-options", "{}",
+			"--fast-options", "{preserve_typographic_punctuation: true}",
 			"--file-id", "file_id",
 			"--http-proxy", "https:",
 			"--input-options", "{html: {make_all_elements_visible: true, remove_fixed_elements: true, remove_navigation_elements: true}, image: {camera_photo_correction: true}, pdf: {}, presentation: {include_hidden_slides: true, out_of_bounds_content: true, skip_embedded_data: true}, spreadsheet: {detect_sub_tables_in_sheets: true, extract_cell_styles: true, force_formula_computation_in_sheets: true, include_hidden_sheets: true}}",
@@ -61,7 +61,7 @@ func TestParsingCreate(t *testing.T) {
 			"--crop-box.right", "0",
 			"--crop-box.top", "0",
 			"--disable-cache=true",
-			"--fast-options", "{}",
+			"--fast-options.preserve-typographic-punctuation=true",
 			"--file-id", "file_id",
 			"--http-proxy", "https:",
 			"--input-options.html", "{make_all_elements_visible: true, remove_fixed_elements: true, remove_navigation_elements: true}",
@@ -118,7 +118,8 @@ func TestParsingCreate(t *testing.T) {
 			"  right: 0\n" +
 			"  top: 0\n" +
 			"disable_cache: true\n" +
-			"fast_options: {}\n" +
+			"fast_options:\n" +
+			"  preserve_typographic_punctuation: true\n" +
 			"file_id: file_id\n" +
 			"http_proxy: 'https:'\n" +
 			"input_options:\n" +

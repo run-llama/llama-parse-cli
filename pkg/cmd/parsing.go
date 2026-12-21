@@ -64,9 +64,9 @@ var parsingCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Bypass result caching and force re-parsing. Use when document content may have changed or you need fresh results",
 			BodyPath: "disable_cache",
 		},
-		&requestflag.Flag[any]{
+		&requestflag.Flag[map[string]any]{
 			Name:     "fast-options",
-			Usage:    "Options for fast tier parsing (rule-based, no AI).\n\nFast tier uses deterministic algorithms for text extraction without AI enhancement.\nIt's the fastest and most cost-effective option, best suited for simple documents\nwith standard layouts. Currently has no configurable options but reserved for\nfuture expansion.",
+			Usage:    "Options for fast tier parsing (rule-based, no AI).\n\nFast tier uses deterministic algorithms for text extraction without AI enhancement.\nIt's the fastest and most cost-effective option, best suited for simple documents\nwith standard layouts.",
 			BodyPath: "fast_options",
 		},
 		&requestflag.Flag[*string]{
@@ -155,6 +155,13 @@ var parsingCreate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "crop-box.top",
 			Usage:      "Top boundary as ratio (0-1). 0=top edge, 1=bottom edge. Content above this line is excluded",
 			InnerField: "top",
+		},
+	},
+	"fast-options": {
+		&requestflag.InnerFlag[bool]{
+			Name:       "fast-options.preserve-typographic-punctuation",
+			Usage:      "Keep curly quotes, dashes and minus signs from the PDF text layer instead of ASCII forms.",
+			InnerField: "preserve_typographic_punctuation",
 		},
 	},
 	"input-options": {
