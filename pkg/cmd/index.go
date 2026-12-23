@@ -55,7 +55,7 @@ var indexesCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "sync-frequency",
-			Usage:    "How often to re-run the sync. One of: manual, daily, on_source_change. Defaults to manual.",
+			Usage:    "How often to re-run the sync. One of: manual, on_source_change. Defaults to manual.",
 			Default:  "manual",
 			BodyPath: "sync_frequency",
 		},
