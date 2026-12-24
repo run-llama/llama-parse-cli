@@ -56,6 +56,7 @@ func TestBetaDirectoriesFilesList(t *testing.T) {
 			"beta:directories:files", "list",
 			"--max-items", "10",
 			"--directory-id", "directory_id",
+			"--directory-file-id", "[string]",
 			"--display-name", "display_name",
 			"--display-name-contains", "display_name_contains",
 			"--expand", "[string, string]",
