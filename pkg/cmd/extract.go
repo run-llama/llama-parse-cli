@@ -70,12 +70,12 @@ var extractCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "configuration.cite-sources",
-			Usage:      "Include citations in results. Returned under `extract_metadata` (auto-included when set). Text-level on `turbo` (no bounding boxes).",
+			Usage:      "Include citations in results. Returned under `extract_metadata` when you read the job with `expand=extract_metadata`. Text-level on `turbo` (no bounding boxes).",
 			InnerField: "cite_sources",
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "configuration.confidence-scores",
-			Usage:      "Include confidence scores in results. Returned under `extract_metadata` (auto-included when set).",
+			Usage:      "Include confidence scores in results. Returned under `extract_metadata` when you read the job with `expand=extract_metadata`.",
 			InnerField: "confidence_scores",
 		},
 		&requestflag.InnerFlag[bool]{
