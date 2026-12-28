@@ -87,6 +87,11 @@ var classifyCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Parsing configuration for classify jobs.",
 			InnerField: "parsing_configuration",
 		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "configuration.version",
+			Usage:      "Classify version to run, such as '1.0.1'. Omit or use 'latest' for the newest release.",
+			InnerField: "version",
+		},
 	},
 	"webhook-configuration": {
 		&requestflag.InnerFlag[any]{
