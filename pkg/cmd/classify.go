@@ -77,6 +77,11 @@ var classifyCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Classify rules to evaluate against the document (at least one required)",
 			InnerField: "rules",
 		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "configuration.allow-no-match",
+			Usage:      "Whether the result type may be null. 'include' (default) allows it; 'forbid' requires a rule type.",
+			InnerField: "allow_no_match",
+		},
 		&requestflag.InnerFlag[string]{
 			Name:       "configuration.mode",
 			Usage:      "Classify execution mode",

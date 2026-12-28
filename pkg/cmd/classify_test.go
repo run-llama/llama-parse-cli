@@ -18,7 +18,7 @@ func TestClassifyCreate(t *testing.T) {
 			"classify", "create",
 			"--organization-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--project-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-			"--configuration", "{rules: [{description: 'contains invoice number, line items, and total amount', type: invoice}], mode: FAST, parsing_configuration: {lang: en, max_pages: 10, target_pages: '1,3,5-7'}, version: latest}",
+			"--configuration", "{rules: [{description: 'contains invoice number, line items, and total amount', type: invoice}], allow_no_match: forbid, mode: FAST, parsing_configuration: {lang: en, max_pages: 10, target_pages: '1,3,5-7'}, version: latest}",
 			"--configuration-id", "cfg-11111111-2222-3333-4444-555555555555",
 			"--file-id", "dfl-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
 			"--file-input", "dfl-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
@@ -41,6 +41,7 @@ func TestClassifyCreate(t *testing.T) {
 			"--organization-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--project-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--configuration.rules", "[{description: 'contains invoice number, line items, and total amount', type: invoice}]",
+			"--configuration.allow-no-match", "forbid",
 			"--configuration.mode", "FAST",
 			"--configuration.parsing-configuration", "{lang: en, max_pages: 10, target_pages: '1,3,5-7'}",
 			"--configuration.version", "latest",
@@ -65,6 +66,7 @@ func TestClassifyCreate(t *testing.T) {
 			"  rules:\n" +
 			"    - description: contains invoice number, line items, and total amount\n" +
 			"      type: invoice\n" +
+			"  allow_no_match: forbid\n" +
 			"  mode: FAST\n" +
 			"  parsing_configuration:\n" +
 			"    lang: en\n" +

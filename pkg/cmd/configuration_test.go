@@ -16,7 +16,7 @@ func TestConfigurationsCreate(t *testing.T) {
 			"--api-key", "string",
 			"configurations", "create",
 			"--name", "x",
-			"--parameters", "{product_type: classify_v2, rules: [{description: 'contains invoice number, line items, and total amount', type: invoice}], mode: FAST, parsing_configuration: {lang: en, max_pages: 10, target_pages: '1,3,5-7'}, version: latest}",
+			"--parameters", "{product_type: classify_v2, rules: [{description: 'contains invoice number, line items, and total amount', type: invoice}], allow_no_match: forbid, mode: FAST, parsing_configuration: {lang: en, max_pages: 10, target_pages: '1,3,5-7'}, version: latest}",
 			"--organization-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--project-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 		)
@@ -31,6 +31,7 @@ func TestConfigurationsCreate(t *testing.T) {
 			"  rules:\n" +
 			"    - description: contains invoice number, line items, and total amount\n" +
 			"      type: invoice\n" +
+			"  allow_no_match: forbid\n" +
 			"  mode: FAST\n" +
 			"  parsing_configuration:\n" +
 			"    lang: en\n" +
@@ -72,7 +73,7 @@ func TestConfigurationsUpdate(t *testing.T) {
 			"--organization-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--project-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--name", "x",
-			"--parameters", "{product_type: classify_v2, rules: [{description: 'contains invoice number, line items, and total amount', type: invoice}], mode: FAST, parsing_configuration: {lang: en, max_pages: 10, target_pages: '1,3,5-7'}, version: latest}",
+			"--parameters", "{product_type: classify_v2, rules: [{description: 'contains invoice number, line items, and total amount', type: invoice}], allow_no_match: forbid, mode: FAST, parsing_configuration: {lang: en, max_pages: 10, target_pages: '1,3,5-7'}, version: latest}",
 		)
 	})
 
@@ -85,6 +86,7 @@ func TestConfigurationsUpdate(t *testing.T) {
 			"  rules:\n" +
 			"    - description: contains invoice number, line items, and total amount\n" +
 			"      type: invoice\n" +
+			"  allow_no_match: forbid\n" +
 			"  mode: FAST\n" +
 			"  parsing_configuration:\n" +
 			"    lang: en\n" +
