@@ -82,6 +82,11 @@ var classifyCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Whether the result type may be null. 'include' (default) allows it; 'forbid' requires a rule type.",
 			InnerField: "allow_no_match",
 		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "configuration.disable-cache",
+			Usage:      "Disable reuse and storage of Classify results",
+			InnerField: "disable_cache",
+		},
 		&requestflag.InnerFlag[string]{
 			Name:       "configuration.mode",
 			Usage:      "Classify execution mode",
