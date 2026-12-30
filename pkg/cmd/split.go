@@ -68,6 +68,11 @@ var splitCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Categories to split documents into. Names must be unique; 'uncategorized' is reserved unless allow_uncategorized is 'forbid'.",
 			InnerField: "categories",
 		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "configuration.disable-cache",
+			Usage:      "Disable reuse and storage of Split results.",
+			InnerField: "disable_cache",
+		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "configuration.parse-config-id",
 			Usage:      "Saved parse configuration ID to control how the document is parsed before splitting. Takes precedence over parse_tier. Configurations that restrict pages (`target_pages` or `max_pages` on the parse configuration) are rejected: split results number pages relative to the full document. Ignored when a completed parse job is supplied as file_input.",
