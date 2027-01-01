@@ -72,6 +72,11 @@ var betaDirectoriesFilesList = cli.Command{
 			Required:  true,
 			PathParam: "directory_id",
 		},
+		&requestflag.Flag[any]{
+			Name:      "directory-file-id",
+			Usage:     "Filter by specific directory file IDs (max 200).",
+			QueryPath: "directory_file_ids",
+		},
 		&requestflag.Flag[*string]{
 			Name:      "display-name",
 			QueryPath: "display_name",

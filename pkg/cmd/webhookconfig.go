@@ -177,7 +177,7 @@ var webhookConfigsListPaginated = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
 			Name:      "include-total",
-			Usage:     "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.",
+			Usage:     "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.",
 			Default:   false,
 			QueryPath: "include_total",
 		},

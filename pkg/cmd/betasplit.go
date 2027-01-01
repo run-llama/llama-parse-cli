@@ -65,6 +65,11 @@ var betaSplitCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Categories to split documents into. Names must be unique; 'uncategorized' is reserved unless allow_uncategorized is 'forbid'.",
 			InnerField: "categories",
 		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "configuration.disable-cache",
+			Usage:      "Disable reuse and storage of Split results.",
+			InnerField: "disable_cache",
+		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "configuration.splitting-strategy",
 			Usage:      "Strategy for splitting documents.",

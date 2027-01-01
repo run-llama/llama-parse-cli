@@ -70,12 +70,12 @@ var extractCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "configuration.cite-sources",
-			Usage:      "Include citations in results. Returned under `extract_metadata` (auto-included when set). Text-level on `turbo` (no bounding boxes).",
+			Usage:      "Include citations in results. Returned under `extract_metadata` when you read the job with `expand=extract_metadata`. Text-level on `turbo` (no bounding boxes).",
 			InnerField: "cite_sources",
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "configuration.confidence-scores",
-			Usage:      "Include confidence scores in results. Returned under `extract_metadata` (auto-included when set).",
+			Usage:      "Include confidence scores in results. Returned under `extract_metadata` when you read the job with `expand=extract_metadata`.",
 			InnerField: "confidence_scores",
 		},
 		&requestflag.InnerFlag[bool]{
@@ -90,8 +90,13 @@ var extractCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "configuration.extraction-target",
-			Usage:      "Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity of extraction: per_doc returns one object per document, per_page returns one object per page, per_table_row returns one object per table row. Agentic Plus supports per_doc only.",
+			Usage:      "Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.",
 			InnerField: "extraction_target",
+		},
+		&requestflag.InnerFlag[*int64]{
+			Name:       "configuration.max-credits-per-page",
+			Usage:      "The most Extract credits a Max effort job may bill per page, page price included. Requires effort 'max' on agentic_plus.",
+			InnerField: "max_credits_per_page",
 		},
 		&requestflag.InnerFlag[*int64]{
 			Name:       "configuration.max-pages",
@@ -130,7 +135,7 @@ var extractCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "configuration.tier",
-			Usage:      "Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (35 credits/page)",
+			Usage:      "Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (10 credits/page)",
 			InnerField: "tier",
 		},
 		&requestflag.InnerFlag[string]{

@@ -77,6 +77,16 @@ var classifyCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Classify rules to evaluate against the document (at least one required)",
 			InnerField: "rules",
 		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "configuration.allow-no-match",
+			Usage:      "Whether the result type may be null. 'include' (default) allows it; 'forbid' requires a rule type.",
+			InnerField: "allow_no_match",
+		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "configuration.disable-cache",
+			Usage:      "Disable reuse and storage of Classify results",
+			InnerField: "disable_cache",
+		},
 		&requestflag.InnerFlag[string]{
 			Name:       "configuration.mode",
 			Usage:      "Classify execution mode",
@@ -86,6 +96,11 @@ var classifyCreate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "configuration.parsing-configuration",
 			Usage:      "Parsing configuration for classify jobs.",
 			InnerField: "parsing_configuration",
+		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "configuration.version",
+			Usage:      "Classify version to run, such as '1.0.1'. Omit or use 'latest' for the newest release.",
+			InnerField: "version",
 		},
 	},
 	"webhook-configuration": {
